@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz día de la amistad, Kiara 💕</title>
+
+<style>
+body{
+    margin:0;
+    font-family: 'Courier New', monospace;
+    background: linear-gradient(135deg, #a18cd1, #fbc2eb);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    text-align:center;
+    padding:20px;
+}
+
+button{
+    padding:15px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    background:#7b5cff;
+    color:white;
+    cursor:pointer;
+}
+
+.card{
+    display:none;
+    background:white;
+    width:90%;
+    max-width:420px;
+    padding:20px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    position:relative;
+}
+
+h1{
+    color:#7b5cff;
+    font-size:20px;
+}
+
+#mensaje{
+    font-size:15px;
+    line-height:1.6;
+    white-space:pre-wrap;
+    border-right:2px solid #7b5cff;
+    animation: blink 0.8s infinite;
+    min-height:200px;
+}
+
+@keyframes blink{
+    50%{border-color:transparent;}
+}
+
+.gif{
+    width:140px;
+    margin:10px 0;
+}
+
+.speech{
+    position:absolute;
+    top:-10px;
+    right:-10px;
+    background:#7b5cff;
+    color:white;
+    padding:8px 12px;
+    border-radius:15px;
+    font-size:12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div id="inicio">
+        <button id="boton">Haz clic aquí Kiara 💗</button>
+    </div>
+
+    <div class="card" id="carta">
+        <div class="speech">Con mucho cariño 💕</div>
+        <h1>Feliz día de la amistad, Kiara 💖</h1>
+
+        <img class="gif" src="https://media.giphy.com/media/3oz8xIsloV7zOmt81G/giphy.gif">
+
+        <p id="mensaje"></p>
+    </div>
+
+</div>
+
+<script>
+
+const texto = `Kiara…
+
+Quién diría que desde la secundaria empezaría una amistad que seguiría creciendo con los años. Hemos cambiado, hemos madurado, hemos vivido cosas nuevas… pero algo que nunca cambió fue lo especial que eres para mí.
+
+Gracias por cada risa compartida, por cada conversación larga, por cada momento en el que simplemente estuvimos ahí la una para la otra. Nuestra amistad es de esas que no necesitan verse todos los días para seguir siendo fuerte.
+
+Me encanta ver en la persona increíble que te estás convirtiendo. Estoy muy orgullosa de ti, de tus metas, de tus logros y de todo lo que estás construyendo.
+
+Gracias por seguir siendo parte de mi vida desde la secundaria hasta ahora. Y que lo sigas siendo por muchos años más 💕`;
+
+let i = 0;
+
+function escribir(){
+    if(i < texto.length){
+        document.getElementById("mensaje").textContent += texto.charAt(i);
+        i++;
+        setTimeout(escribir, 35);
+    }
+}
+
+document.getElementById("boton").addEventListener("click", function(){
+    document.getElementById("inicio").style.display="none";
+    document.getElementById("carta").style.display="block";
+    escribir();
+});
+
+</script>
+
+</body>
+</html>
